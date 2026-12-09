@@ -104,9 +104,22 @@
   - غلافين اسمهم مقصوص من الطرف بس مفهومين: الدوري الإنجليزي و Spacetoon.
   - اسم وسيلة المساعدة "تدبيل النقاط" تركته زي ما هو.
 
-## بعد الرفع (عليك)
-- **رفع الباك اند:** على Railway أو غيره، مع متغيرات البيئة:
-  - `MYSQL_URL` أو `DB_*`
-  - `JWT_SECRET`
-- **تعبئة القاعدة:** بعد الرفع شغّل `npm run seed` مرة وحدة عشان تنعبى قاعدة البيانات.
-- **ربط الفرونت اند:** في Vercel حط `VITE_API_URL` على رابط الباك اند.
+## الرفع (Deploy) — خلص
+- **قاعدة البيانات:** TiDB Cloud Starter (مجانية، متوافقة مع MySQL)، اسمها `clash-of-minds`، بفرانكفورت (eu-central-1).
+  - حد الصرف $0، يعني ما بتطلع أي فاتورة. الحد المجاني 5 GiB و50M Request Unit بالشهر.
+  - الاتصال لازم يكون مشفّر (TLS). `src/config/dbSsl.js` بيشغّله لحاله لأي سيرفر `*.tidbcloud.com` (أو بـ `DB_SSL=true`).
+  - انعمل `init` و`seed` عليها مرة وحدة من الجهاز: 13 قسم، 141 كاتاقوري، 6030 سؤال، وحساب الأدمن.
+- **الباك إند:** مشروع Vercel اسمه `clash-of-minds-api`، الـ Root هو `Back-End`، والـ Preset هو Express.
+  - الرابط: `https://api.clashofminds.net` (وكمان `https://clash-of-minds-api.vercel.app`).
+  - `server.js` بيعمل export للـ app، وما بيفتح بورت على Vercel. `vercel.json` بيشغّل الفنكشن بفرانكفورت جنب القاعدة.
+  - على Vercel ما في `init`/`seed` تلقائي. لما تضيف أسئلة: حط `MYSQL_URL` بـ `Back-End/.env` وشغّل `npm run seed:sync` من جهازك.
+  - المتغيرات: `MYSQL_URL`، `JWT_SECRET`، `ADMIN_USERNAME`، `ADMIN_EMAIL`، `ADMIN_PASSWORD`، `NODE_ENV`. نسخة منهم بـ `Back-End/.env.vercel` على الجهاز بس (مش بالريبو).
+- **الفرونت إند:** مشروع Vercel `clash-of-minds` (www.clashofminds.net)، وفيه `VITE_API_URL=https://api.clashofminds.net`.
+- **الدومين:** الـ DNS على Vercel. سجل `api` صار CNAME لـ `cname.vercel-dns.com`، وانحذف سجل Railway القديم.
+  - سجل `_railway-verify.api` (TXT) لسا موجود وما إله داعي، فيك تحذفه.
+- **Railway:** ما عاد مستخدم. الفترة المجانية خلصت.
+- **الأمان:**
+  - كلمة سر الأدمن ما عادت مكتوبة بالكود، وحساب الأدمن بينعمل بس من `ADMIN_PASSWORD`.
+  - كلمة السر القديمة لسا موجودة بتاريخ git وبمجلد `Abdelrahman Zidan/` القديم، فاعتبرها مكشوفة.
+  - غيّر كلمات السر المبدئية: الأدمن، وقاعدة TiDB (من Connect ← Reset Password)، وبعدها حدّث `MYSQL_URL` على Vercel.
+- **ملاحظة:** `ClashMobile/node_modules` لسا مرفوع على الريبو، وانضاف `.gitignore` عشان ما يتكرر هالإشي.
