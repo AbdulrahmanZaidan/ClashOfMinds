@@ -15,6 +15,7 @@ const questionRoutes = require('./routes/questions');
 const gameRoutes = require('./routes/games');
 const sectionRoutes = require('./routes/sections');
 const siteSettingsRoutes = require('./routes/site-settings');
+const reportRoutes = require('./routes/reports');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -47,6 +48,7 @@ app.use('/api/questions', questionRoutes);
 app.use('/api/games', gameRoutes);
 app.use('/api/sections', sectionRoutes);
 app.use('/api/site-settings', siteSettingsRoutes);
+app.use('/api/reports', reportRoutes);
 
 // Root endpoint
 app.get('/', (req, res) => {

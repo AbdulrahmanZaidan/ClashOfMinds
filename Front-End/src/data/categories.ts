@@ -5,8 +5,8 @@ export const powerUps = [
   {
     id: 'steal',
     icon: 'https://i.imgur.com/e1Ywhk4.png',
-    name: { ar: 'سرقة السؤال', en: 'Steal Question' },
-    description: { ar: 'يمكنك سرقة سؤال الفريق الخصم والإجابة عليه', en: 'Steal opponent\'s question and answer it' }
+    name: { ar: 'سرقة الدور', en: 'Steal Turn' },
+    description: { ar: 'خذ دور الفريق الخصم: اختر سؤالاً من عمودك وأجب بدلاً منهم', en: 'Take the opponent\'s turn: pick a question from your column and answer instead' }
   },
   {
     id: 'block',

@@ -1,18 +1,27 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
-const dbConfig = {
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 3306,
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'clash_of_minds',
+const poolOptions = {
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
   enableKeepAlive: true,
-  keepAliveInitialDelay: 0
+  keepAliveInitialDelay: 0,
+  charset: 'utf8mb4'
 };
+
+// Same variables as database/init.js: Railway-style MYSQL_URL / MYSQLHOST… or DB_*.
+const dbUrl = process.env.MYSQL_URL || process.env.MYSQL_PUBLIC_URL;
+const dbConfig = dbUrl
+  ? { uri: dbUrl, ...poolOptions }
+  : {
+      host: process.env.DB_HOST || process.env.MYSQLHOST || 'localhost',
+      port: Number(process.env.DB_PORT || process.env.MYSQLPORT || 3306),
+      user: process.env.DB_USER || process.env.MYSQLUSER || 'root',
+      password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || '',
+      database: process.env.DB_NAME || process.env.MYSQLDATABASE || 'clash_of_minds',
+      ...poolOptions
+    };
 
 // Create connection pool
 const pool = mysql.createPool(dbConfig);

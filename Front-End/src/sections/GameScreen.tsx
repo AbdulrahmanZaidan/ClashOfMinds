@@ -84,6 +84,11 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
   const [cfSeconds, setCfSeconds] = useState(30);
   const [cfDone, setCfDone] = useState(false);
   const [backendGameId, setBackendGameId] = useState<number | null>(() => {
+    // Only a resumed game continues its backend session; a new game gets a new one.
+    if (!savedGameState) {
+      localStorage.removeItem('currentGameId');
+      return null;
+    }
     const saved = localStorage.getItem('currentGameId');
     return saved ? Number(saved) : null;
   });
@@ -378,12 +383,13 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
     const questionKey = `${categoryIndex}-${questionIndex}`;
     if (gameState.answeredQuestions.has(questionKey)) return;
 
-    if (gameState.blockedTeam === team) {
+    // Each team plays its own column, and only on its turn.
+    if (team !== gameState.currentTurn) {
+      const turnName = gameState.currentTurn === 1 ? config.team1Name : config.team2Name;
       showPowerupMessage(
-        'https://i.imgur.com/VtMtaCu.png',
-        language === 'ar' ? 'الفريق الخصم استخدم منع الخصم!' : 'Opponent used block!'
+        gameLogo,
+        language === 'ar' ? `الدور الآن لفريق ${turnName}` : `It's ${turnName}'s turn`
       );
-      setGameState(prev => ({ ...prev, blockedTeam: null }));
       return;
     }
 
@@ -429,57 +435,47 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
       ? (isDoubled ? basePoints * 2 : basePoints)
       : 0;
 
-    if (correct && finalPoints > 0) {
-      setGameState(prev => ({
-        ...prev,
-        [ansTeam === 1 ? 'team1' : 'team2']: {
-          ...prev[ansTeam === 1 ? 'team1' : 'team2'],
-          score: prev[ansTeam === 1 ? 'team1' : 'team2'].score + finalPoints
-        },
-        doublePoints: false,
-        blockedTeam: null
-      }));
-    } else {
-      setGameState(prev => ({
-        ...prev,
-        doublePoints: false,
-        blockedTeam: null
-      }));
-    }
+    const answeredKey = `${currentQuestion.categoryIndex}-${currentQuestion.questionIndex}`;
+    const teamKey = ansTeam === 1 ? 'team1' : 'team2';
+
+    // Slots that hold a real question (placeholders can never be answered).
+    const realSlotKeys = Object.entries(sessionQuestions).flatMap(([catIdx, slots]) =>
+      (slots || []).map((q, i) => (q && !String(q.id).startsWith('placeholder') ? `${catIdx}-${i}` : null))
+    ).filter(Boolean) as string[];
+
+    const answered = new Set([...gameState.answeredQuestions, answeredKey]);
+    const roundDone = realSlotKeys.length > 0 && realSlotKeys.every(k => answered.has(k));
 
     setGameState(prev => ({
       ...prev,
-      answeredQuestions: new Set([
-        ...prev.answeredQuestions,
-        `${currentQuestion.categoryIndex}-${currentQuestion.questionIndex}`
-      ]),
+      ...(finalPoints > 0
+        ? { [teamKey]: { ...prev[teamKey], score: prev[teamKey].score + finalPoints } }
+        : {}),
+      doublePoints: false,
+      blockedTeam: null,
+      // When every question of the board is answered → next round with new questions
+      answeredQuestions: roundDone ? new Set<string>() : new Set([...prev.answeredQuestions, answeredKey]),
       currentTurn: prev.currentTurn === 1 ? 2 : 1
     }));
 
     setCurrentQuestion(null);
-    saveGameState();
 
-    const totalAnsweredAfterThisQuestion = gameState.answeredQuestions.size + 1;
-    const totalQuestions = categories.length * 6;
-
-    // When all questions answered → cycle to next round instead of ending
-    if (totalAnsweredAfterThisQuestion >= totalQuestions) {
-      setGameState(prev => ({ ...prev, answeredQuestions: new Set() }));
+    if (roundDone) {
       advanceSessionQuestions(questionPools, poolPointers);
     }
   };
 
-  const saveGameState = () => {
+  const saveGameState = (state: GameState = gameState) => {
     const gameData = {
       gameState: {
-        team1: gameState.team1,
-        team2: gameState.team2,
-        currentTurn: gameState.currentTurn,
-        answeredQuestions: Array.from(gameState.answeredQuestions),
-        doublePoints: gameState.doublePoints,
-        blockedTeam: gameState.blockedTeam
+        team1: state.team1,
+        team2: state.team2,
+        currentTurn: state.currentTurn,
+        answeredQuestions: Array.from(state.answeredQuestions),
+        doublePoints: state.doublePoints,
+        blockedTeam: state.blockedTeam
       },
-      categories: categories.map(c => c.id),
+      categories,
       config,
       timestamp: Date.now()
     };
@@ -487,27 +483,42 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
     localStorage.setItem('savedGame', JSON.stringify(gameData));
   };
 
+  // Keep the saved game in sync with every change (so "resume" is never a move behind).
+  useEffect(() => {
+    if (!gameLoading) saveGameState(gameState);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameState, gameLoading]);
+
   // No popup messages — dimming handles UX. Only callfriend opens a modal.
   const usePowerup = (powerupId: string, team: 1 | 2, _location: 'board' | 'question' = 'board') => {
     const currentTeam = team === 1 ? 'team1' : 'team2';
     if (!gameState[currentTeam].powerUps[powerupId]) return;
 
+    const teamName = team === 1 ? config.team1Name : config.team2Name;
+    const otherName = team === 1 ? config.team2Name : config.team1Name;
+    const icon = powerUps.find(p => p.id === powerupId)?.icon || gameLogo;
+    const ar = language === 'ar';
+
     switch (powerupId) {
       case 'double':
         setGameState(prev => ({ ...prev, doublePoints: true }));
+        showPowerupMessage(icon, ar ? `نقاط السؤال القادم مضاعفة لفريق ${teamName}` : `Next question counts double for ${teamName}`);
         break;
       case 'block':
         setGameState(prev => ({ ...prev, blockedTeam: prev.currentTurn === 1 ? 2 : 1 }));
+        showPowerupMessage(icon, ar ? `فريق ${otherName} ممنوع من الإجابة على هذا السؤال` : `${otherName} cannot answer this question`);
         break;
       case 'steal':
-        // mark steal used - switching turn handled elsewhere
+        // the stealing team takes the current turn; the opponent's pending double/block no longer apply
+        setGameState(prev => ({ ...prev, currentTurn: team, doublePoints: false, blockedTeam: null }));
+        showPowerupMessage(icon, ar ? `فريق ${teamName} سرق الدور! اختاروا سؤالاً من عمودكم` : `${teamName} stole the turn! Pick a question from your column`);
         break;
       case 'callfriend':
         // open modal - powerup consumed on close
         setCurrentQuestion(prev => prev ? { ...prev, showCallFriend: true } : prev);
         return;
       case 'twoanswers':
-        // mark as used
+        showPowerupMessage(icon, ar ? `يحق لفريق ${teamName} تجربة إجابتين لهذا السؤال` : `${teamName} may try two answers for this question`);
         break;
     }
 
@@ -576,7 +587,11 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
           })}
         </div>
         <div className="relative rounded-2xl overflow-hidden">
-          <img src={category.image} alt={category.name[language]} className="absolute inset-0 w-full h-full object-cover" />
+          {category.image && category.image !== 'question' ? (
+            <img src={category.image} alt={category.name[language]} className="absolute inset-0 w-full h-full object-cover" />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center bg-[#5D3A1A] text-5xl">❓</div>
+          )}
         </div>
         <div className="grid grid-rows-3 gap-2">
           {[200, 400, 600].map((pts, idx) => {
@@ -671,7 +686,7 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
       <header className="bg-gradient-to-r from-[#3D1A00] to-[#7A4A1A] text-white p-2 md:p-3 shrink-0 shadow-2xl">
         <div className="max-w-[1800px] mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <button onClick={() => onExit()} className="bg-white/15 hover:bg-white/30 px-3 py-2 rounded-xl flex items-center gap-2 text-sm font-bold border border-white/20">
+            <button onClick={() => { saveGameState(); onExit(); }} className="bg-white/15 hover:bg-white/30 px-3 py-2 rounded-xl flex items-center gap-2 text-sm font-bold border border-white/20">
               <Home size={16}/>{language === 'ar' ? 'الرئيسية' : 'Home'}
             </button>
             <button onClick={() => setShowConfirmExit(true)} className="bg-white/15 hover:bg-white/30 px-3 py-2 rounded-xl flex items-center gap-2 text-sm font-bold border border-white/20">
@@ -785,8 +800,13 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
                   </h2>
                   <div className="flex gap-6 flex-wrap justify-center">
                     <button onClick={() => void handleAnswer(true, 1)}
-                      className="bg-[#5D3A1A] hover:bg-[#3D1A00] text-white px-14 py-7 rounded-3xl font-bold text-3xl transition-all hover:scale-105 shadow-xl">
+                      disabled={gameState.blockedTeam === 1}
+                      className={`px-14 py-7 rounded-3xl font-bold text-3xl transition-all shadow-xl
+                        ${gameState.blockedTeam === 1
+                          ? 'bg-gray-400/50 text-white/30 cursor-not-allowed'
+                          : 'bg-[#5D3A1A] hover:bg-[#3D1A00] text-white hover:scale-105'}`}>
                       {config.team1Name}
+                      {gameState.blockedTeam === 1 && <span className="block text-sm mt-1 opacity-60">{language === 'ar' ? '(محظور)' : '(blocked)'}</span>}
                     </button>
                     <button onClick={() => void handleAnswer(true, 2)}
                       disabled={gameState.blockedTeam === 2}
@@ -825,37 +845,6 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
 
           <div className="flex-1 flex gap-3 p-3 overflow-hidden relative">
 
-            {/* WC Timer — floats in the gap between question card and right screen edge */}
-            {isWcCategory && (
-              <div className="absolute right-40 top-1/2 -translate-y-1/2 z-10 flex flex-col items-center gap-3">
-                <div className="relative w-24 h-24 flex items-center justify-center">
-                  <svg className="absolute inset-0 -rotate-90" width="96" height="96" viewBox="0 0 96 96">
-                    <circle cx="48" cy="48" r="40" fill="none" stroke="#C4A882" strokeWidth="6" opacity="0.2"/>
-                    <circle cx="48" cy="48" r="40" fill="none"
-                      stroke={wcTimerDone ? '#dc2626' : wcTimerValue <= 10 ? '#f97316' : '#8B5A2B'}
-                      strokeWidth="6" strokeLinecap="round"
-                      strokeDasharray={2 * Math.PI * 40}
-                      strokeDashoffset={2 * Math.PI * 40 * (1 - wcProgress)}
-                      style={{transition: 'stroke-dashoffset 1s linear, stroke 0.3s'}}/>
-                  </svg>
-                  <span className={`text-2xl font-bold font-mono relative z-10 ${wcTimerDone ? 'text-red-500' : wcTimerValue <= 10 ? 'text-orange-500' : 'text-[#3D1A00]'}`}>
-                    {wcTimerValue}
-                  </span>
-                </div>
-                {!wcTimerStarted && !wcTimerDone && (
-                  <button onClick={() => setWcTimerStarted(true)}
-                    className="bg-[#5D3A1A] hover:bg-[#3D1A00] text-white px-3 py-1.5 rounded-full font-bold text-xs transition-all hover:scale-105 border border-[#C4A882]/30">
-                    {language === 'ar' ? 'ابدأ' : 'Start'}
-                  </button>
-                )}
-                {wcTimerDone && (
-                  <span className="text-red-400 font-bold text-xs animate-pulse text-center">
-                    {language === 'ar' ? 'انتهى!' : 'Up!'}
-                  </span>
-                )}
-              </div>
-            )}
-
             {/* ── Question card ── */}
             <div className="flex-1 border-4 border-[#8B5A2B] rounded-3xl flex flex-col bg-[#F0E0C8] overflow-hidden relative">
 
@@ -874,8 +863,18 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
                     <RotateCcw size={20}/>
                   </button>
                 </div>
-                <div className="bg-[#C4A882] text-[#2A1505] px-4 py-1.5 rounded-full font-bold">
-                  {currentQuestion.question.points} {language === 'ar' ? 'نقطة' : 'pts'}
+                <div className="flex items-center gap-2">
+                  {gameState.blockedTeam && (
+                    <div className="bg-red-700 text-white px-3 py-1.5 rounded-full font-bold text-sm">
+                      {language === 'ar'
+                        ? `${gameState.blockedTeam === 1 ? config.team1Name : config.team2Name} ممنوع`
+                        : `${gameState.blockedTeam === 1 ? config.team1Name : config.team2Name} blocked`}
+                    </div>
+                  )}
+                  <div className="bg-[#C4A882] text-[#2A1505] px-4 py-1.5 rounded-full font-bold">
+                    {currentQuestion.question.points} {language === 'ar' ? 'نقطة' : 'pts'}
+                    {gameState.doublePoints && <span className="text-red-700 ms-1">×2</span>}
+                  </div>
                 </div>
               </div>
 
@@ -909,6 +908,36 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
                       className="bg-[#5D3A1A] hover:bg-[#3D1A00] text-white px-8 py-3 rounded-2xl font-bold text-lg transition-all hover:scale-105 shadow-lg">
                       {language === 'ar' ? 'اظهار الإجابة' : 'Show Answer'}
                     </button>
+                    {/* WC ("ولا كلمة") timer — sits in the bottom bar so it never covers the QR card */}
+                    {isWcCategory && (
+                      <div className="flex items-center gap-3">
+                        <div className="relative w-16 h-16 flex items-center justify-center">
+                          <svg className="absolute inset-0 -rotate-90" width="64" height="64" viewBox="0 0 96 96">
+                            <circle cx="48" cy="48" r="40" fill="none" stroke="#C4A882" strokeWidth="6" opacity="0.2"/>
+                            <circle cx="48" cy="48" r="40" fill="none"
+                              stroke={wcTimerDone ? '#dc2626' : wcTimerValue <= 10 ? '#f97316' : '#8B5A2B'}
+                              strokeWidth="6" strokeLinecap="round"
+                              strokeDasharray={2 * Math.PI * 40}
+                              strokeDashoffset={2 * Math.PI * 40 * (1 - wcProgress)}
+                              style={{transition: 'stroke-dashoffset 1s linear, stroke 0.3s'}}/>
+                          </svg>
+                          <span className={`text-2xl font-bold font-mono relative z-10 ${wcTimerDone ? 'text-red-500' : wcTimerValue <= 10 ? 'text-orange-500' : 'text-[#3D1A00]'}`}>
+                            {wcTimerValue}
+                          </span>
+                        </div>
+                        {!wcTimerStarted && !wcTimerDone && (
+                          <button onClick={() => setWcTimerStarted(true)}
+                            className="bg-[#5D3A1A] hover:bg-[#3D1A00] text-white px-5 py-2 rounded-full font-bold text-base transition-all hover:scale-105 border border-[#C4A882]/30">
+                            {language === 'ar' ? 'ابدأ' : 'Start'}
+                          </button>
+                        )}
+                        {wcTimerDone && (
+                          <span className="text-red-400 font-bold text-base animate-pulse text-center">
+                            {language === 'ar' ? 'انتهى!' : 'Up!'}
+                          </span>
+                        )}
+                      </div>
+                    )}
                     <div className="bg-[#8B5A2B] text-white px-4 py-2 rounded-full font-bold text-sm">
                       {categories[currentQuestion.categoryIndex]?.name[language] || ''}
                     </div>
@@ -1103,7 +1132,7 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
                       setReportSending(true);
                       try {
                         const token = localStorage.getItem('token');
-                        await fetch(`${API_URL}/api/reports`, {
+                        const res = await fetch(`${API_URL}/api/reports`, {
                           method: 'POST',
                           headers: {
                             'Content-Type': 'application/json',
@@ -1113,13 +1142,12 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
                             description: reportText.trim(),
                             questionId: currentQuestion?.question?.id ?? null,
                             categoryId: currentQuestion ? categories[currentQuestion.categoryIndex]?.id : null,
-                            username: (() => { try { return JSON.parse(atob((localStorage.getItem('token') || '').split('.')[1] || 'e30=')).username || null; } catch { return null; } })(),
-                            email: (() => { try { return JSON.parse(atob((localStorage.getItem('token') || '').split('.')[1] || 'e30=')).email || null; } catch { return null; } })()
                           })
                         });
+                        if (!res.ok) throw new Error('report failed');
                         setReportSent(true);
                       } catch {
-                        setReportSent(true); // show success even if request fails
+                        alert(language === 'ar' ? 'تعذّر إرسال البلاغ، حاول مرة أخرى' : 'Could not send the report, please try again');
                       } finally {
                         setReportSending(false);
                       }
@@ -1154,7 +1182,7 @@ export function GameScreen({ categories, config, onExit, onEnd, savedGameState }
         <div className="flex gap-4 justify-center flex-wrap mt-4">
           <button onClick={() => setShowConfirmExit(false)} className="px-6 py-3 bg-gray-300 text-gray-700 rounded-xl font-bold">{language === 'ar' ? 'الغاء' : 'Cancel'}</button>
           <button onClick={() => { saveGameState(); onExit(); }} className="px-6 py-3 bg-[#8B5A2B] text-white rounded-xl font-bold">{language === 'ar' ? 'حفظ وخروج' : 'Save & Exit'}</button>
-          <button onClick={() => { void abandonGameInBackend(); onExit(); }} className="px-6 py-3 bg-red-500 text-white rounded-xl font-bold">{language === 'ar' ? 'خروج بدون حفظ' : 'Exit Without Save'}</button>
+          <button onClick={() => { void abandonGameInBackend(); localStorage.removeItem('savedGame'); onExit(); }} className="px-6 py-3 bg-red-500 text-white rounded-xl font-bold">{language === 'ar' ? 'خروج بدون حفظ' : 'Exit Without Save'}</button>
         </div>
       </Modal>
 

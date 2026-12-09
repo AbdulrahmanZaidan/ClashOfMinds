@@ -20,16 +20,43 @@ import { MobileDrawingPage }  from '@/sections/MobileDrawingPage';
 import type { Category }      from '@/types';
 
 /* ─── Guards ──────────────────────────────────────────── */
+function AuthLoading() {
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="w-12 h-12 border-4 border-[#8B5A2B] border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
+}
 function RequireAuth({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
+  if (isLoading) return <AuthLoading />;
   return user ? children : <Navigate to="/auth" replace />;
 }
 function RequireAdmin({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
+  if (isLoading) return <AuthLoading />;
   const role = user?.role as string | undefined;
   return (role === 'admin' || role === 'editor')
     ? children
     : <Navigate to="/" replace />;
+}
+
+/* ─── Saved game ──────────────────────────────────────── */
+function readSavedGame(): any | null {
+  try {
+    const saved = JSON.parse(localStorage.getItem('savedGame') || 'null');
+    if (!saved || Date.now() - saved.timestamp > 24 * 60 * 60 * 1000) return null;
+    // Older saves only stored category ids — they can't be resumed.
+    if (!saved.config || !Array.isArray(saved.categories) || typeof saved.categories[0] !== 'object') return null;
+    return saved;
+  } catch {
+    return null;
+  }
+}
+function resumeSavedGame(navigate: ReturnType<typeof useNavigate>) {
+  const saved = readSavedGame();
+  if (!saved) { localStorage.removeItem('savedGame'); navigate('/'); return; }
+  navigate('/game', { state: { config: saved.config, categories: saved.categories, savedGameState: saved } });
 }
 
 /* ─── Individual page wrappers ────────────────────────── */
@@ -42,8 +69,8 @@ function LandingRoute() {
   useEffect(() => {
     const saved = localStorage.getItem('savedGame');
     if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Date.now() - parsed.timestamp < 24 * 60 * 60 * 1000) setSavedGameState(parsed);
+      const parsed = readSavedGame();
+      if (parsed) setSavedGameState(parsed);
       else localStorage.removeItem('savedGame');
     }
   }, []);
@@ -59,7 +86,8 @@ function LandingRoute() {
       onCategoriesClick={() => navigate('/categories')}
       onStoreClick={() => navigate('/store')}
       onDashboardClick={(['admin','editor'] as string[]).includes(user?.role ?? '') ? () => navigate('/dashboard') : undefined}
-      hasSavedGame={!!savedGameState}
+      hasSavedGame={!!savedGameState && Array.isArray(savedGameState.categories) && typeof savedGameState.categories[0] === 'object'}
+      onResumeGame={() => resumeSavedGame(navigate)}
     />
   );
 }
@@ -138,6 +166,23 @@ function ResultsRoute() {
   );
 }
 
+function AuthRoute() {
+  const navigate = useNavigate();
+  return <AuthScreen onBack={() => navigate('/')} onLoginSuccess={() => navigate('/')} />;
+}
+
+function AccountRoute({ user }: { user: any }) {
+  const navigate = useNavigate();
+  return (
+    <AccountPage
+      user={user}
+      onBack={() => navigate(-1)}
+      onResumeGame={() => resumeSavedGame(navigate)}
+      onLogout={() => { window.location.href = '/'; }}
+    />
+  );
+}
+
 /* ─── Root App ────────────────────────────────────────── */
 function AppRoutes() {
   const { user } = useAuth();
@@ -145,11 +190,11 @@ function AppRoutes() {
     <div className="min-h-screen bg-gradient-to-br from-[#F5E6D3] to-[#E8D5C4]">
       <Routes>
         <Route path="/"                  element={<LandingRoute />} />
-        <Route path="/auth"              element={<AuthScreen onBack={() => history.back()} onLoginSuccess={() => history.back()} />} />
+        <Route path="/auth"              element={<AuthRoute />} />
         <Route path="/how-to-play"       element={<HowToPlay onBack={() => history.back()} />} />
         <Route path="/categories"        element={<CategoriesPage onBack={() => history.back()} />} />
         <Route path="/store"             element={<StorePage onBack={() => history.back()} user={user} />} />
-        <Route path="/account"           element={<RequireAuth><AccountPage user={user!} onBack={() => history.back()} onResumeGame={() => history.back()} onLogout={() => { window.location.href = '/'; }} /></RequireAuth>} />
+        <Route path="/account"           element={<RequireAuth><AccountRoute user={user!} /></RequireAuth>} />
         <Route path="/select-categories" element={<RequireAuth><SelectCategoriesRoute /></RequireAuth>} />
         <Route path="/setup"             element={<RequireAuth><SetupRoute /></RequireAuth>} />
         <Route path="/game"              element={<RequireAuth><GameRoute /></RequireAuth>} />

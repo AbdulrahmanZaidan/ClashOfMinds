@@ -15,9 +15,10 @@ const questionValidation = [
 
 // Get all questions
 const getAllQuestions = asyncHandler(async (req, res) => {
-  const { page = 1, limit = 50, categoryId, difficulty, points, search } = req.query;
+  const { page = 1, limit = 50, categoryId, difficulty, points, search, includeInactive } = req.query;
   const result = await Question.getAll({
-    page: parseInt(page), limit: parseInt(limit),
+    page: Math.max(1, parseInt(page) || 1), limit: Math.min(5000, Math.max(1, parseInt(limit) || 50)),
+    isActive: includeInactive === 'true' ? null : true,
     categoryId: categoryId ? parseInt(categoryId) : null,
     difficulty, points: points ? parseInt(points) : null, search
   });

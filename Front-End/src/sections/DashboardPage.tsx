@@ -101,7 +101,7 @@ export function DashboardPage({ onBack }: DashboardPageProps) {
       });
 
           // Load questions from database
-    questionsAPI.getAll({ limit: 1000 })
+    questionsAPI.getAll({ limit: 5000, includeInactive: true } as any)
       .then((res) => {
         const apiQuestions = res.data?.questions || [];
 
@@ -448,7 +448,7 @@ export function DashboardPage({ onBack }: DashboardPageProps) {
         } as any);
       }
 
-      const res = await questionsAPI.getAll({ limit: 1000 });
+      const res = await questionsAPI.getAll({ limit: 5000, includeInactive: true } as any);
       const apiQuestions = res.data?.questions || [];
 
       setQuestions(apiQuestions.map((q: any) => ({
@@ -485,7 +485,7 @@ export function DashboardPage({ onBack }: DashboardPageProps) {
       try {
         await questionsAPI.delete(Number(id));
 
-        const res = await questionsAPI.getAll({ limit: 1000 });
+        const res = await questionsAPI.getAll({ limit: 5000, includeInactive: true } as any);
         const apiQuestions = res.data?.questions || [];
 
         setQuestions(apiQuestions.map((q: any) => ({

@@ -21,6 +21,7 @@ interface LandingPageProps {
   onStoreClick?: () => void;
   onDashboardClick?: () => void;
   hasSavedGame?: boolean;
+  onResumeGame?: () => void;
 }
 
 export function LandingPage({ 
@@ -32,7 +33,9 @@ export function LandingPage({
   onHowToPlayClick, 
   onCategoriesClick,
   onStoreClick,
-  onDashboardClick
+  onDashboardClick,
+  hasSavedGame,
+  onResumeGame
 }: LandingPageProps) {
   const { language, dir } = useLanguage();
   const [showAboutModal, setShowAboutModal] = useState(false);
@@ -232,6 +235,14 @@ useEffect(() => {
             <Gamepad2 size={28} />
             {t('createGame', language)}
           </button>
+          {hasSavedGame && user && onResumeGame && (
+            <button
+              onClick={onResumeGame}
+              className="mt-4 bg-white/70 text-[#5D3A1A] border-2 border-[#8B5A2B] text-lg px-10 py-3 rounded-2xl font-bold hover:bg-white hover:scale-105 transition-all mx-auto block"
+            >
+              {language === 'ar' ? 'استكمال اللعبة المحفوظة' : 'Resume saved game'}
+            </button>
+          )}
         </div>
         
         {/* Scroll Indicator */}

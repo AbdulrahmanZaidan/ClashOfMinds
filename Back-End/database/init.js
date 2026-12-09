@@ -50,7 +50,7 @@ const initDatabase = async () => {
         email VARCHAR(100) UNIQUE NOT NULL,
         phone VARCHAR(20) UNIQUE NULL,
         password VARCHAR(255) NOT NULL,
-        role ENUM('user', 'admin') DEFAULT 'user',
+        role ENUM('user', 'editor', 'admin') DEFAULT 'user',
         games_played INT DEFAULT 0,
         games_won INT DEFAULT 0,
         total_score INT DEFAULT 0,
@@ -96,7 +96,7 @@ const initDatabase = async () => {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
       )
-    \`);
+    `);
 
     await connection.query(`
       CREATE TABLE IF NOT EXISTS categories (
@@ -106,7 +106,7 @@ const initDatabase = async () => {
         description_ar TEXT,
         description_en TEXT,
         section VARCHAR(50) NOT NULL,
-        image_url VARCHAR(500),
+        image_url TEXT,
         is_active BOOLEAN DEFAULT TRUE,
         question_count INT DEFAULT 6,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -124,8 +124,8 @@ const initDatabase = async () => {
         answer_en TEXT NOT NULL,
         points INT DEFAULT 200,
         difficulty ENUM('easy','medium','hard') DEFAULT 'easy',
-        image_url VARCHAR(500),
-        answer_image_url VARCHAR(500),
+        image_url TEXT,
+        answer_image_url TEXT,
         is_active BOOLEAN DEFAULT TRUE,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
@@ -172,6 +172,42 @@ const initDatabase = async () => {
         FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
       )
     `);
+
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS reports (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        user_id INT NULL,
+        question_id INT NULL,
+        category_id INT NULL,
+        description TEXT NOT NULL,
+        username VARCHAR(100) NULL,
+        email VARCHAR(150) NULL,
+        status ENUM('pending','reviewed','resolved') DEFAULT 'pending',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS user_seen_questions (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        user_id INT NOT NULL,
+        question_id INT NOT NULL,
+        category_id INT NOT NULL,
+        seen_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE KEY unique_user_question (user_id, question_id),
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+        INDEX idx_user_category (user_id, category_id)
+      )
+    `);
+
+    // Upgrade older databases: long image URLs (Wikimedia links can exceed 500 chars).
+    await connection.query('ALTER TABLE categories MODIFY image_url TEXT');
+    await connection.query('ALTER TABLE questions MODIFY image_url TEXT, MODIFY answer_image_url TEXT');
+
+    // Upgrade older databases: allow the 'editor' role.
+    await connection.query(
+      "ALTER TABLE users MODIFY role ENUM('user', 'editor', 'admin') DEFAULT 'user'"
+    );
 
     await connection.query(`
       CREATE TABLE IF NOT EXISTS powerups (
@@ -222,7 +258,7 @@ const initDatabase = async () => {
     console.log('🎉 DB READY 100%');
   } catch (error) {
     console.error('❌ DB INIT ERROR:', error);
-    process.exit(1);
+    throw error;
   } finally {
     if (connection) {
       await connection.end();
@@ -230,4 +266,8 @@ const initDatabase = async () => {
   }
 };
 
-initDatabase();
+module.exports = { initDatabase, buildConnectionConfig };
+
+if (require.main === module) {
+  initDatabase().catch(() => process.exit(1));
+}

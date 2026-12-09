@@ -155,11 +155,14 @@ const endGameSession = asyncHandler(async (req, res) => {
   await GameSession.end(id, winner);
   
   // Update user stats if game was created by a user
-  if (session.created_by && winner) {
-    const winningTeam = winner === session.team1_name ? 1 : 2;
+  // (games are hosted by one account for two teams: count the game, a decided
+  // winner, and the winning score — never a team number)
+  if (session.created_by) {
+    const decided = !!winner && winner !== 'draw' && winner !== 'تعادل';
     await User.updateStats(session.created_by, {
       gamesPlayed: 1,
-      gamesWon: winningTeam
+      gamesWon: decided ? 1 : 0,
+      totalScore: Math.max(Number(session.team1_score) || 0, Number(session.team2_score) || 0)
     });
   }
   

@@ -56,10 +56,10 @@ export function HowToPlay({ onBack }: HowToPlayProps) {
   const powerups = [
     {
       icon: 'https://i.imgur.com/e1Ywhk4.png',
-      name: language === 'ar' ? 'سرقة السؤال' : 'Steal Question',
+      name: language === 'ar' ? 'سرقة الدور' : 'Steal Turn',
       description: language === 'ar' 
-        ? 'يمكنك سرقة سؤال الفريق الخصم والإجابة عليه'
-        : 'Steal opponent\'s question and answer it'
+        ? 'خذ دور الفريق الخصم: اختر سؤالاً من عمودك وأجب بدلاً منهم'
+        : 'Take the opponent\'s turn: pick a question from your column and answer instead'
     },
     {
       icon: 'https://i.imgur.com/VtMtaCu.png',

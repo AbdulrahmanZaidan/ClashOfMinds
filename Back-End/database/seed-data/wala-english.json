@@ -1,0 +1,336 @@
+{
+  "slug": "wala-english",
+  "section": "wala",
+  "type": "charades",
+  "name_ar": "ولا كلمة: كلمات إنجليزية",
+  "name_en": "Charades: English Words",
+  "description_ar": "شخص واحد من الفريق يمسح الباركود ويشوف الكلمة، ويمثّلها لفريقه بالحركات والإشارات بدون كلام. سهل 30 ثانية، متوسط 45 ثانية، صعب 60 ثانية.",
+  "description_en": "One teammate scans the QR code to see the word and acts it out with gestures only, no talking. Easy 30s, medium 45s, hard 60s.",
+  "image": "/wala/wala-english/cover.jpg",
+  "questions": [
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 1: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "عطر",
+      "a_en": "Perfume",
+      "q_image": "/wala/wala-english/q-200-1.jpg",
+      "a_image": "/wala/wala-english/200-1.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 2: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "سماعات",
+      "a_en": "Headphones",
+      "q_image": "/wala/wala-english/q-200-2.jpg",
+      "a_image": "/wala/wala-english/200-2.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 3: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "خريطة",
+      "a_en": "Map",
+      "q_image": "/wala/wala-english/q-200-3.jpg",
+      "a_image": "/wala/wala-english/200-3.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 4: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "نافذة",
+      "a_en": "Window",
+      "q_image": "/wala/wala-english/q-200-4.jpg",
+      "a_image": "/wala/wala-english/200-4.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 5: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "عجلة",
+      "a_en": "Wheel",
+      "q_image": "/wala/wala-english/q-200-5.jpg",
+      "a_image": "/wala/wala-english/200-5.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 6: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "غسالة",
+      "a_en": "Washing Machine",
+      "q_image": "/wala/wala-english/q-200-6.jpg",
+      "a_image": "/wala/wala-english/200-6.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 7: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "رحلة",
+      "a_en": "Trip",
+      "q_image": "/wala/wala-english/q-200-7.jpg",
+      "a_image": "/wala/wala-english/200-7.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 8: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "عشب",
+      "a_en": "Grass",
+      "q_image": "/wala/wala-english/q-200-8.jpg",
+      "a_image": "/wala/wala-english/200-8.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 9: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "شطرنج",
+      "a_en": "Chess",
+      "q_image": "/wala/wala-english/q-200-9.jpg",
+      "a_image": "/wala/wala-english/200-9.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 10: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "خزانة",
+      "a_en": "Closet",
+      "q_image": "/wala/wala-english/q-200-10.jpg",
+      "a_image": "/wala/wala-english/200-10.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 11: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "مظلة",
+      "a_en": "Umbrella",
+      "q_image": "/wala/wala-english/q-200-11.jpg",
+      "a_image": "/wala/wala-english/200-11.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 12: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "كرسي",
+      "a_en": "Chair",
+      "q_image": "/wala/wala-english/q-200-12.jpg",
+      "a_image": "/wala/wala-english/200-12.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 13: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "قماش",
+      "a_en": "Fabric",
+      "q_image": "/wala/wala-english/q-400-1.jpg",
+      "a_image": "/wala/wala-english/400-1.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 14: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "زجاج السيارة الأمامي",
+      "a_en": "Windshield",
+      "q_image": "/wala/wala-english/q-400-2.jpg",
+      "a_image": "/wala/wala-english/400-2.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 15: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "محيط",
+      "a_en": "Ocean",
+      "q_image": "/wala/wala-english/q-400-3.jpg",
+      "a_image": "/wala/wala-english/400-3.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 16: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "دبدوب",
+      "a_en": "Teddy Bear",
+      "q_image": "/wala/wala-english/q-400-4.jpg",
+      "a_image": "/wala/wala-english/400-4.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 17: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "إيطاليا",
+      "a_en": "Italy",
+      "q_image": "/wala/wala-english/q-400-5.jpg",
+      "a_image": "/wala/wala-english/400-5.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 18: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "فيسبوك",
+      "a_en": "Facebook",
+      "q_image": "/wala/wala-english/q-400-6.jpg",
+      "a_image": "/wala/wala-english/400-6.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 19: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "عصير برتقال",
+      "a_en": "Orange Juice",
+      "q_image": "/wala/wala-english/q-400-7.jpg",
+      "a_image": "/wala/wala-english/400-7.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 20: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "ساعة رملية",
+      "a_en": "Hourglass",
+      "q_image": "/wala/wala-english/q-400-8.jpg",
+      "a_image": "/wala/wala-english/400-8.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 21: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "كورولا",
+      "a_en": "Corolla",
+      "q_image": "/wala/wala-english/q-400-9.jpg",
+      "a_image": "/wala/wala-english/400-9.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 22: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "هرم",
+      "a_en": "Pyramid",
+      "q_image": "/wala/wala-english/q-400-10.jpg",
+      "a_image": "/wala/wala-english/400-10.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 23: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "بركان",
+      "a_en": "Volcano",
+      "q_image": "/wala/wala-english/q-400-11.jpg",
+      "a_image": "/wala/wala-english/400-11.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 24: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "كاميرا",
+      "a_en": "Camera",
+      "q_image": "/wala/wala-english/q-400-12.jpg",
+      "a_image": "/wala/wala-english/400-12.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 25: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "كرت شاشة",
+      "a_en": "Graphics Card",
+      "q_image": "/wala/wala-english/q-600-1.jpg",
+      "a_image": "/wala/wala-english/600-1.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 26: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "لوكسمبورغ",
+      "a_en": "Luxembourg",
+      "q_image": "/wala/wala-english/q-600-2.jpg",
+      "a_image": "/wala/wala-english/600-2.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 27: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "حرب عالمية",
+      "a_en": "World War",
+      "q_image": "/wala/wala-english/q-600-3.jpg",
+      "a_image": "/wala/wala-english/600-3.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 28: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "فيزياء",
+      "a_en": "Physics",
+      "q_image": "/wala/wala-english/q-600-4.jpg",
+      "a_image": "/wala/wala-english/600-4.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 29: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "مستثمر",
+      "a_en": "Investor",
+      "q_image": "/wala/wala-english/q-600-5.jpg",
+      "a_image": "/wala/wala-english/600-5.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 30: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "محامي",
+      "a_en": "Lawyer",
+      "q_image": "/wala/wala-english/q-600-6.jpg",
+      "a_image": "/wala/wala-english/600-6.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 31: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "سياسة",
+      "a_en": "Politics",
+      "q_image": "/wala/wala-english/q-600-7.jpg",
+      "a_image": "/wala/wala-english/600-7.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 32: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "أينشتاين",
+      "a_en": "Einstein",
+      "q_image": "/wala/wala-english/q-600-8.jpg",
+      "a_image": "/wala/wala-english/600-8.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 33: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "غزل البنات",
+      "a_en": "Cotton Candy",
+      "q_image": "/wala/wala-english/q-600-9.jpg",
+      "a_image": "/wala/wala-english/600-9.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 34: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "اللوحة الأم",
+      "a_en": "Motherboard",
+      "q_image": "/wala/wala-english/q-600-10.jpg",
+      "a_image": "/wala/wala-english/600-10.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 35: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "ديمقراطية",
+      "a_en": "Democracy",
+      "q_image": "/wala/wala-english/q-600-11.jpg",
+      "a_image": "/wala/wala-english/600-11.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 36: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "جاذبية",
+      "a_en": "Gravity",
+      "q_image": "/wala/wala-english/q-600-12.jpg",
+      "a_image": "/wala/wala-english/600-12.jpg"
+    }
+  ]
+}

@@ -108,7 +108,7 @@ export const translations: Translations = {
   
   // Powerups
   powerUps: { ar: 'الوسائل المساعدة', en: 'Power-ups' },
-  stealQuestion: { ar: 'سرقة السؤال', en: 'Steal Question' },
+  stealQuestion: { ar: 'سرقة الدور', en: 'Steal Turn' },
   blockOpponent: { ar: 'منع الخصم', en: 'Block Opponent' },
   doublePoints: { ar: 'تدبيل النقاط', en: 'Double Points' },
   callFriend: { ar: 'اتصال بصديق', en: 'Call a Friend' },

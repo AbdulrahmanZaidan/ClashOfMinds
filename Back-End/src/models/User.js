@@ -90,7 +90,10 @@ static async create({ username, email, phone, password, role = 'user', isHashed 
   }
 
   static async update(id, updates) {
-    const allowedFields = ['username', 'email', 'phone', 'password', 'is_active'];
+    const allowedFields = ['username', 'email', 'phone', 'password', 'is_active', 'role'];
+    if (updates.isActive !== undefined && updates.is_active === undefined) {
+      updates = { ...updates, is_active: updates.isActive };
+    }
     const fields = [];
     const values = [];
 
@@ -159,6 +162,18 @@ static async create({ username, email, phone, password, role = 'user', isHashed 
         totalPages: Math.ceil(countResult.total / limit)
       }
     };
+  }
+
+  static async getStats() {
+    const [row] = await query(
+      `SELECT COUNT(*) AS total_users,
+              SUM(CASE WHEN is_active = TRUE THEN 1 ELSE 0 END) AS active_users,
+              SUM(CASE WHEN role = 'admin' THEN 1 ELSE 0 END) AS admins,
+              SUM(CASE WHEN created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY) THEN 1 ELSE 0 END) AS new_users_30d,
+              COALESCE(SUM(games_played), 0) AS total_games_played
+       FROM users`
+    );
+    return row;
   }
 
   static async getLeaderboard(limit = 10) {

@@ -1,0 +1,632 @@
+{
+  "wala-anime": {
+    "dir": "ولا كلمة انمي",
+    "name_ar": "ولا كلمة: أنمي",
+    "name_en": "Charades: Anime",
+    "tiers": {
+      "200": [
+        [
+          "ون بيس",
+          "One Piece"
+        ],
+        [
+          "ناروتو",
+          "Naruto"
+        ],
+        [
+          "دراغون بول",
+          "Dragon Ball"
+        ],
+        [
+          "هجوم العمالقة",
+          "Attack on Titan"
+        ],
+        [
+          "ون بنش مان",
+          "One Punch Man"
+        ],
+        [
+          "كونان",
+          "Detective Conan"
+        ],
+        [
+          "لوفي",
+          "Luffy"
+        ],
+        [
+          "إيرين ييغر",
+          "Eren Yeager"
+        ],
+        [
+          "غوكو",
+          "Goku"
+        ],
+        [
+          "كاكاشي",
+          "Kakashi"
+        ],
+        [
+          "بيكاتشو",
+          "Pikachu"
+        ],
+        [
+          "كابتن ماجد",
+          "Captain Tsubasa"
+        ]
+      ],
+      "400": [
+        [
+          "ديث نوت",
+          "Death Note"
+        ],
+        [
+          "قاتل الشياطين",
+          "Demon Slayer"
+        ],
+        [
+          "جوجيتسو كايسن",
+          "Jujutsu Kaisen"
+        ],
+        [
+          "رجل المنشار",
+          "Chainsaw Man"
+        ],
+        [
+          "فينلاند ساغا",
+          "Vinland Saga"
+        ],
+        [
+          "مونستر",
+          "Monster"
+        ],
+        [
+          "كينغدوم",
+          "Kingdom"
+        ],
+        [
+          "سولو ليفلينغ",
+          "Solo Leveling"
+        ],
+        [
+          "بلاك كلوفر",
+          "Black Clover"
+        ],
+        [
+          "هنتر",
+          "Hunter x Hunter"
+        ],
+        [
+          "زورو",
+          "Zoro"
+        ],
+        [
+          "ميكاسا",
+          "Mikasa"
+        ]
+      ],
+      "600": [
+        [
+          "جينتاما",
+          "Gintama"
+        ],
+        [
+          "بليتش",
+          "Bleach"
+        ],
+        [
+          "الخطايا السبع المميتة",
+          "The Seven Deadly Sins"
+        ],
+        [
+          "باكي",
+          "Baki"
+        ],
+        [
+          "مونوغاتاري",
+          "Monogatari"
+        ],
+        [
+          "دكتور ستون",
+          "Dr. Stone"
+        ],
+        [
+          "بوكو نو هيرو",
+          "My Hero Academia"
+        ],
+        [
+          "كايدو",
+          "Kaido"
+        ],
+        [
+          "كورابيكا",
+          "Kurapika"
+        ],
+        [
+          "بوروتو",
+          "Boruto"
+        ],
+        [
+          "ليفاي",
+          "Levi"
+        ],
+        [
+          "إيتاتشي",
+          "Itachi"
+        ]
+      ]
+    }
+  },
+  "wala-arabic": {
+    "dir": "ولا كلمة عربية عام",
+    "name_ar": "ولا كلمة: عام",
+    "name_en": "Charades: General",
+    "tiers": {
+      "200": [
+        [
+          "أسد",
+          "Lion"
+        ],
+        [
+          "بلايستيشن",
+          "PlayStation"
+        ],
+        [
+          "بلوت",
+          "Baloot"
+        ],
+        [
+          "ثلاجة",
+          "Fridge"
+        ],
+        [
+          "شاحن",
+          "Charger"
+        ],
+        [
+          "شجرة",
+          "Tree"
+        ],
+        [
+          "صورة",
+          "Photo"
+        ],
+        [
+          "قتال",
+          "Fight"
+        ],
+        [
+          "كمبيوتر",
+          "Computer"
+        ],
+        [
+          "كمنجة أو كمان",
+          "Violin"
+        ],
+        [
+          "لوحة",
+          "Painting"
+        ],
+        [
+          "مضغ",
+          "Chewing"
+        ]
+      ],
+      "400": [
+        [
+          "سوبر ماركت",
+          "Supermarket"
+        ],
+        [
+          "رواية",
+          "Novel"
+        ],
+        [
+          "مسطرة",
+          "Ruler"
+        ],
+        [
+          "سكوتر",
+          "Scooter"
+        ],
+        [
+          "بودكاست",
+          "Podcast"
+        ],
+        [
+          "بناء",
+          "Construction"
+        ],
+        [
+          "قهوة",
+          "Coffee"
+        ],
+        [
+          "أمريكا",
+          "America"
+        ],
+        [
+          "مسمار",
+          "Nail"
+        ],
+        [
+          "ميدالية",
+          "Medal"
+        ],
+        [
+          "يوتيوب",
+          "YouTube"
+        ],
+        [
+          "مظلة",
+          "Umbrella"
+        ]
+      ],
+      "600": [
+        [
+          "تمثال",
+          "Statue"
+        ],
+        [
+          "قلعة",
+          "Castle"
+        ],
+        [
+          "برمجة",
+          "Programming"
+        ],
+        [
+          "مدرسة",
+          "School"
+        ],
+        [
+          "دفتر",
+          "Notebook"
+        ],
+        [
+          "ديسكورد",
+          "Discord"
+        ],
+        null,
+        [
+          "ملك",
+          "King"
+        ],
+        [
+          "آلة حاسبة",
+          "Calculator"
+        ],
+        [
+          "قيم أوف ثرونز",
+          "Game of Thrones"
+        ],
+        [
+          "مطار",
+          "Airport"
+        ],
+        [
+          "انتخابات",
+          "Elections"
+        ],
+        [
+          "زلزال",
+          "Earthquake"
+        ]
+      ]
+    }
+  },
+  "wala-series": {
+    "dir": "ولا كلمة مسلسلات",
+    "name_ar": "ولا كلمة: مسلسلات",
+    "name_en": "Charades: TV Series",
+    "tiers": {
+      "200": [
+        [
+          "قيم أوف ثرونز",
+          "Game of Thrones"
+        ],
+        [
+          "بريكنق باد",
+          "Breaking Bad"
+        ],
+        [
+          "ديكستر",
+          "Dexter"
+        ],
+        [
+          "فايكنغز",
+          "Vikings"
+        ],
+        [
+          "دارك",
+          "Dark"
+        ],
+        [
+          "بريزون بريك",
+          "Prison Break"
+        ],
+        [
+          "سترينجر ثينغز",
+          "Stranger Things"
+        ],
+        [
+          "بيكي بلايندرز",
+          "Peaky Blinders"
+        ],
+        [
+          "السوبرانوز",
+          "The Sopranos"
+        ],
+        [
+          "سوتس",
+          "Suits"
+        ],
+        [
+          "فريندز",
+          "Friends"
+        ],
+        [
+          "لا كاسا دي بابيل",
+          "Money Heist"
+        ]
+      ],
+      "400": [
+        [
+          "توني سوبرانو",
+          "Tony Soprano"
+        ],
+        [
+          "هارفي سبيكتر",
+          "Harvey Specter"
+        ],
+        [
+          "داستن هندرسون",
+          "Dustin Henderson"
+        ],
+        [
+          "إليفن",
+          "Eleven"
+        ],
+        [
+          "توماس شيلبي",
+          "Thomas Shelby"
+        ],
+        [
+          "تي باق",
+          "T-Bag"
+        ],
+        [
+          "ديبرا مورغان",
+          "Debra Morgan"
+        ],
+        [
+          "سانسا ستارك",
+          "Sansa Stark"
+        ],
+        [
+          "غوستافو فرينغ",
+          "Gustavo Fring"
+        ],
+        [
+          "مايك إرمنتراوت",
+          "Mike Ehrmantraut"
+        ],
+        [
+          "مايكل سكوفيلد",
+          "Michael Scofield"
+        ],
+        [
+          "جون سنو",
+          "Jon Snow"
+        ]
+      ],
+      "600": [
+        [
+          "السير آرثر داين",
+          "Ser Arthur Dayne"
+        ],
+        [
+          "البروفيسور",
+          "The Professor"
+        ],
+        [
+          "أوبرين مارتيل",
+          "Oberyn Martell"
+        ],
+        [
+          "إيفار",
+          "Ivar the Boneless"
+        ],
+        [
+          "باريستان سيلمي",
+          "Barristan Selmy"
+        ],
+        [
+          "براد بيليك",
+          "Brad Bellick"
+        ],
+        [
+          "بيورن أيرونسايد",
+          "Bjorn Ironside"
+        ],
+        [
+          "شيرلوك هولمز",
+          "Sherlock Holmes"
+        ],
+        [
+          "فلوكي",
+          "Floki"
+        ],
+        [
+          "كريستوفر مولتيسانتي",
+          "Christopher Moltisanti"
+        ],
+        [
+          "ناتشو فارغا",
+          "Nacho Varga"
+        ],
+        [
+          "سول غودمان",
+          "Saul Goodman"
+        ]
+      ]
+    }
+  },
+  "wala-english": {
+    "dir": "ولا كلمة انجليزية عام",
+    "name_ar": "ولا كلمة: كلمات إنجليزية",
+    "name_en": "Charades: English Words",
+    "generate": true,
+    "tiers": {
+      "200": [
+        [
+          "عطر",
+          "Perfume"
+        ],
+        [
+          "سماعات",
+          "Headphones"
+        ],
+        [
+          "خريطة",
+          "Map"
+        ],
+        [
+          "نافذة",
+          "Window"
+        ],
+        [
+          "عجلة",
+          "Wheel"
+        ],
+        [
+          "غسالة",
+          "Washing Machine"
+        ],
+        [
+          "رحلة",
+          "Trip"
+        ],
+        [
+          "عشب",
+          "Grass"
+        ],
+        [
+          "شطرنج",
+          "Chess"
+        ],
+        [
+          "خزانة",
+          "Closet"
+        ],
+        [
+          "مظلة",
+          "Umbrella"
+        ],
+        [
+          "كرسي",
+          "Chair"
+        ]
+      ],
+      "400": [
+        [
+          "قماش",
+          "Fabric"
+        ],
+        [
+          "زجاج السيارة الأمامي",
+          "Windshield"
+        ],
+        [
+          "محيط",
+          "Ocean"
+        ],
+        [
+          "دبدوب",
+          "Teddy Bear"
+        ],
+        [
+          "إيطاليا",
+          "Italy"
+        ],
+        [
+          "فيسبوك",
+          "Facebook"
+        ],
+        [
+          "عصير برتقال",
+          "Orange Juice"
+        ],
+        [
+          "ساعة رملية",
+          "Hourglass"
+        ],
+        [
+          "كورولا",
+          "Corolla"
+        ],
+        [
+          "هرم",
+          "Pyramid"
+        ],
+        [
+          "بركان",
+          "Volcano"
+        ],
+        [
+          "كاميرا",
+          "Camera"
+        ]
+      ],
+      "600": [
+        [
+          "كرت شاشة",
+          "Graphics Card"
+        ],
+        [
+          "لوكسمبورغ",
+          "Luxembourg"
+        ],
+        [
+          "حرب عالمية",
+          "World War"
+        ],
+        [
+          "فيزياء",
+          "Physics"
+        ],
+        [
+          "مستثمر",
+          "Investor"
+        ],
+        [
+          "محامي",
+          "Lawyer"
+        ],
+        [
+          "سياسة",
+          "Politics"
+        ],
+        [
+          "أينشتاين",
+          "Einstein"
+        ],
+        [
+          "غزل البنات",
+          "Cotton Candy"
+        ],
+        [
+          "اللوحة الأم",
+          "Motherboard"
+        ],
+        [
+          "ديمقراطية",
+          "Democracy"
+        ],
+        [
+          "جاذبية",
+          "Gravity"
+        ]
+      ]
+    }
+  }
+}

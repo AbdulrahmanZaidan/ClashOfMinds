@@ -1,0 +1,930 @@
+{
+  "sections": [
+    {
+      "slug": "geography",
+      "name_ar": "جغرافيا",
+      "name_en": "Geography",
+      "order": 1
+    },
+    {
+      "slug": "history",
+      "name_ar": "تاريخ",
+      "name_en": "History",
+      "order": 2
+    },
+    {
+      "slug": "football",
+      "name_ar": "كرة القدم",
+      "name_en": "Football",
+      "order": 3
+    },
+    {
+      "slug": "sports",
+      "name_ar": "رياضة",
+      "name_en": "Sports",
+      "order": 4
+    },
+    {
+      "slug": "science",
+      "name_ar": "علوم",
+      "name_en": "Science",
+      "order": 5
+    },
+    {
+      "slug": "tech",
+      "name_ar": "تكنولوجيا",
+      "name_en": "Technology",
+      "order": 6
+    },
+    {
+      "slug": "tvshows",
+      "name_ar": "مسلسلات",
+      "name_en": "TV Shows",
+      "order": 7
+    },
+    {
+      "slug": "movies",
+      "name_ar": "أفلام",
+      "name_en": "Movies",
+      "order": 8
+    },
+    {
+      "slug": "anime",
+      "name_ar": "أنمي وكرتون",
+      "name_en": "Anime & Cartoons",
+      "order": 9
+    },
+    {
+      "slug": "games",
+      "name_ar": "ألعاب فيديو",
+      "name_en": "Video Games",
+      "order": 10
+    },
+    {
+      "slug": "arab",
+      "name_ar": "ثقافة عربية وإسلامية",
+      "name_en": "Arab & Islamic Culture",
+      "order": 11
+    },
+    {
+      "slug": "general",
+      "name_ar": "ثقافة عامة",
+      "name_en": "General Knowledge",
+      "order": 12
+    },
+    {
+      "slug": "wala",
+      "name_ar": "ولا كلمة",
+      "name_en": "Charades",
+      "order": 13
+    }
+  ],
+  "categories": [
+    {
+      "slug": "world-capitals",
+      "section": "geography",
+      "name_ar": "عواصم العالم",
+      "name_en": "World Capitals"
+    },
+    {
+      "slug": "flags",
+      "section": "geography",
+      "name_ar": "أعلام الدول",
+      "name_en": "Flags of the World"
+    },
+    {
+      "slug": "maps",
+      "section": "geography",
+      "name_ar": "خرائط الدول",
+      "name_en": "Country Maps"
+    },
+    {
+      "slug": "arab-countries",
+      "section": "geography",
+      "name_ar": "الدول العربية",
+      "name_en": "Arab Countries"
+    },
+    {
+      "slug": "rivers-lakes",
+      "section": "geography",
+      "name_ar": "أنهار وبحيرات",
+      "name_en": "Rivers & Lakes"
+    },
+    {
+      "slug": "mountains-volcanoes",
+      "section": "geography",
+      "name_ar": "جبال وبراكين",
+      "name_en": "Mountains & Volcanoes"
+    },
+    {
+      "slug": "natural-wonders",
+      "section": "geography",
+      "name_ar": "عجائب الطبيعة",
+      "name_en": "Natural Wonders"
+    },
+    {
+      "slug": "world-cities",
+      "section": "geography",
+      "name_ar": "مدن العالم",
+      "name_en": "World Cities"
+    },
+    {
+      "slug": "landmarks",
+      "section": "geography",
+      "name_ar": "معالم سياحية",
+      "name_en": "Famous Landmarks"
+    },
+    {
+      "slug": "currencies",
+      "section": "geography",
+      "name_ar": "عملات العالم",
+      "name_en": "World Currencies"
+    },
+    {
+      "slug": "geography-general",
+      "section": "geography",
+      "name_ar": "جغرافيا عامة",
+      "name_en": "Geography General"
+    },
+    {
+      "slug": "ancient-civilizations",
+      "section": "history",
+      "name_ar": "حضارات قديمة",
+      "name_en": "Ancient Civilizations"
+    },
+    {
+      "slug": "islamic-history",
+      "section": "history",
+      "name_ar": "التاريخ الإسلامي",
+      "name_en": "Islamic History"
+    },
+    {
+      "slug": "world-wars",
+      "section": "history",
+      "name_ar": "الحربان العالميتان",
+      "name_en": "World Wars"
+    },
+    {
+      "slug": "modern-arab-history",
+      "section": "history",
+      "name_ar": "تاريخ العرب الحديث",
+      "name_en": "Modern Arab History"
+    },
+    {
+      "slug": "inventions",
+      "section": "history",
+      "name_ar": "اختراعات ومخترعون",
+      "name_en": "Inventions & Inventors"
+    },
+    {
+      "slug": "battles",
+      "section": "history",
+      "name_ar": "معارك تاريخية",
+      "name_en": "Historic Battles"
+    },
+    {
+      "slug": "empires",
+      "section": "history",
+      "name_ar": "إمبراطوريات وممالك",
+      "name_en": "Empires & Kingdoms"
+    },
+    {
+      "slug": "explorers",
+      "section": "history",
+      "name_ar": "مستكشفون ورحلات",
+      "name_en": "Explorers & Voyages"
+    },
+    {
+      "slug": "world-leaders",
+      "section": "history",
+      "name_ar": "قادة وزعماء",
+      "name_en": "World Leaders"
+    },
+    {
+      "slug": "history-general",
+      "section": "history",
+      "name_ar": "تاريخ عام",
+      "name_en": "History General"
+    },
+    {
+      "slug": "who-am-i-history",
+      "section": "history",
+      "name_ar": "من أنا؟ شخصيات تاريخية",
+      "name_en": "Who Am I? Historical Figures"
+    },
+    {
+      "slug": "world-cup",
+      "section": "football",
+      "name_ar": "كأس العالم",
+      "name_en": "FIFA World Cup"
+    },
+    {
+      "slug": "champions-league",
+      "section": "football",
+      "name_ar": "دوري أبطال أوروبا",
+      "name_en": "Champions League"
+    },
+    {
+      "slug": "premier-league",
+      "section": "football",
+      "name_ar": "الدوري الإنجليزي",
+      "name_en": "Premier League"
+    },
+    {
+      "slug": "la-liga",
+      "section": "football",
+      "name_ar": "الدوري الإسباني",
+      "name_en": "La Liga"
+    },
+    {
+      "slug": "serie-a-bundesliga",
+      "section": "football",
+      "name_ar": "الدوري الإيطالي والألماني",
+      "name_en": "Serie A & Bundesliga"
+    },
+    {
+      "slug": "football-legends",
+      "section": "football",
+      "name_ar": "أساطير كرة القدم",
+      "name_en": "Football Legends"
+    },
+    {
+      "slug": "club-logos",
+      "section": "football",
+      "name_ar": "شعارات الأندية",
+      "name_en": "Club Badges"
+    },
+    {
+      "slug": "arab-football",
+      "section": "football",
+      "name_ar": "الكرة العربية",
+      "name_en": "Arab Football"
+    },
+    {
+      "slug": "ballon-dor",
+      "section": "football",
+      "name_ar": "الكرة الذهبية والجوائز",
+      "name_en": "Ballon d'Or & Awards"
+    },
+    {
+      "slug": "national-teams",
+      "section": "football",
+      "name_ar": "المنتخبات الوطنية",
+      "name_en": "National Teams"
+    },
+    {
+      "slug": "football-managers",
+      "section": "football",
+      "name_ar": "مدربو كرة القدم",
+      "name_en": "Football Managers"
+    },
+    {
+      "slug": "el-clasico",
+      "section": "football",
+      "name_ar": "الكلاسيكو",
+      "name_en": "El Clásico"
+    },
+    {
+      "slug": "top-five-leagues",
+      "section": "football",
+      "name_ar": "الدوريات الخمس الكبرى",
+      "name_en": "Europe's Top 5 Leagues"
+    },
+    {
+      "slug": "football-general",
+      "section": "football",
+      "name_ar": "كرة قدم عامة",
+      "name_en": "Football General"
+    },
+    {
+      "slug": "arsenal",
+      "section": "football",
+      "name_ar": "أرسنال",
+      "name_en": "Arsenal"
+    },
+    {
+      "slug": "barcelona",
+      "section": "football",
+      "name_ar": "برشلونة",
+      "name_en": "FC Barcelona"
+    },
+    {
+      "slug": "chelsea",
+      "section": "football",
+      "name_ar": "تشيلسي",
+      "name_en": "Chelsea"
+    },
+    {
+      "slug": "manchester-city",
+      "section": "football",
+      "name_ar": "مانشستر سيتي",
+      "name_en": "Manchester City"
+    },
+    {
+      "slug": "liverpool",
+      "section": "football",
+      "name_ar": "ليفربول",
+      "name_en": "Liverpool"
+    },
+    {
+      "slug": "real-madrid",
+      "section": "football",
+      "name_ar": "ريال مدريد",
+      "name_en": "Real Madrid"
+    },
+    {
+      "slug": "ac-milan",
+      "section": "football",
+      "name_ar": "ميلان",
+      "name_en": "AC Milan"
+    },
+    {
+      "slug": "juventus",
+      "section": "football",
+      "name_ar": "يوفنتوس",
+      "name_en": "Juventus"
+    },
+    {
+      "slug": "manchester-united",
+      "section": "football",
+      "name_ar": "مانشستر يونايتد",
+      "name_en": "Manchester United"
+    },
+    {
+      "slug": "inter-milan",
+      "section": "football",
+      "name_ar": "إنتر ميلان",
+      "name_en": "Inter Milan"
+    },
+    {
+      "slug": "olympics",
+      "section": "sports",
+      "name_ar": "الألعاب الأولمبية",
+      "name_en": "Olympic Games"
+    },
+    {
+      "slug": "basketball",
+      "section": "sports",
+      "name_ar": "كرة السلة",
+      "name_en": "Basketball"
+    },
+    {
+      "slug": "tennis",
+      "section": "sports",
+      "name_ar": "التنس",
+      "name_en": "Tennis"
+    },
+    {
+      "slug": "formula1",
+      "section": "sports",
+      "name_ar": "الفورمولا 1",
+      "name_en": "Formula 1"
+    },
+    {
+      "slug": "combat-sports",
+      "section": "sports",
+      "name_ar": "الملاكمة والفنون القتالية",
+      "name_en": "Boxing & Combat Sports"
+    },
+    {
+      "slug": "chess",
+      "section": "sports",
+      "name_ar": "الشطرنج",
+      "name_en": "Chess"
+    },
+    {
+      "slug": "nfl",
+      "section": "sports",
+      "name_ar": "كرة القدم الأمريكية NFL",
+      "name_en": "NFL"
+    },
+    {
+      "slug": "wwe",
+      "section": "sports",
+      "name_ar": "المصارعة الحرة WWE",
+      "name_en": "WWE Wrestling"
+    },
+    {
+      "slug": "mma",
+      "section": "sports",
+      "name_ar": "فنون القتال المختلطة MMA",
+      "name_en": "MMA & UFC"
+    },
+    {
+      "slug": "nba",
+      "section": "sports",
+      "name_ar": "دوري NBA",
+      "name_en": "NBA"
+    },
+    {
+      "slug": "space",
+      "section": "science",
+      "name_ar": "الفضاء والفلك",
+      "name_en": "Space & Astronomy"
+    },
+    {
+      "slug": "human-body",
+      "section": "science",
+      "name_ar": "جسم الإنسان",
+      "name_en": "Human Body"
+    },
+    {
+      "slug": "animals",
+      "section": "science",
+      "name_ar": "عالم الحيوان",
+      "name_en": "Animal Kingdom"
+    },
+    {
+      "slug": "chemistry",
+      "section": "science",
+      "name_ar": "الكيمياء والعناصر",
+      "name_en": "Chemistry & Elements"
+    },
+    {
+      "slug": "physics",
+      "section": "science",
+      "name_ar": "الفيزياء",
+      "name_en": "Physics"
+    },
+    {
+      "slug": "marine-life",
+      "section": "science",
+      "name_ar": "الحياة البحرية",
+      "name_en": "Marine Life"
+    },
+    {
+      "slug": "medicine",
+      "section": "science",
+      "name_ar": "الطب والصحة",
+      "name_en": "Medicine & Health"
+    },
+    {
+      "slug": "earth-weather",
+      "section": "science",
+      "name_ar": "الأرض والطقس",
+      "name_en": "Earth & Weather"
+    },
+    {
+      "slug": "mathematics",
+      "section": "science",
+      "name_ar": "الرياضيات",
+      "name_en": "Mathematics"
+    },
+    {
+      "slug": "science-general",
+      "section": "science",
+      "name_ar": "علوم عامة",
+      "name_en": "Science General"
+    },
+    {
+      "slug": "tech-companies",
+      "section": "tech",
+      "name_ar": "شركات التكنولوجيا",
+      "name_en": "Tech Companies"
+    },
+    {
+      "slug": "programming",
+      "section": "tech",
+      "name_ar": "البرمجة",
+      "name_en": "Programming"
+    },
+    {
+      "slug": "internet-social",
+      "section": "tech",
+      "name_ar": "الإنترنت ووسائل التواصل",
+      "name_en": "Internet & Social Media"
+    },
+    {
+      "slug": "gadgets",
+      "section": "tech",
+      "name_ar": "الأجهزة الذكية",
+      "name_en": "Gadgets & Devices"
+    },
+    {
+      "slug": "cars",
+      "section": "tech",
+      "name_ar": "السيارات",
+      "name_en": "Cars"
+    },
+    {
+      "slug": "aviation",
+      "section": "tech",
+      "name_ar": "الطيران",
+      "name_en": "Aviation"
+    },
+    {
+      "slug": "game-of-thrones",
+      "section": "tvshows",
+      "name_ar": "صراع العروش",
+      "name_en": "Game of Thrones"
+    },
+    {
+      "slug": "breaking-bad",
+      "section": "tvshows",
+      "name_ar": "بريكنج باد",
+      "name_en": "Breaking Bad"
+    },
+    {
+      "slug": "stranger-things",
+      "section": "tvshows",
+      "name_ar": "سترينجر ثينغز",
+      "name_en": "Stranger Things"
+    },
+    {
+      "slug": "friends",
+      "section": "tvshows",
+      "name_ar": "فريندز",
+      "name_en": "Friends"
+    },
+    {
+      "slug": "prison-break",
+      "section": "tvshows",
+      "name_ar": "بريزن بريك",
+      "name_en": "Prison Break"
+    },
+    {
+      "slug": "money-heist",
+      "section": "tvshows",
+      "name_ar": "البروفيسور (لا كاسا دي بابيل)",
+      "name_en": "Money Heist"
+    },
+    {
+      "slug": "peaky-blinders",
+      "section": "tvshows",
+      "name_ar": "بيكي بلايندرز",
+      "name_en": "Peaky Blinders"
+    },
+    {
+      "slug": "arabic-series",
+      "section": "tvshows",
+      "name_ar": "مسلسلات عربية",
+      "name_en": "Arabic TV Series"
+    },
+    {
+      "slug": "turkish-series",
+      "section": "tvshows",
+      "name_ar": "مسلسلات تركية",
+      "name_en": "Turkish TV Series"
+    },
+    {
+      "slug": "dexter",
+      "section": "tvshows",
+      "name_ar": "دكستر",
+      "name_en": "Dexter"
+    },
+    {
+      "slug": "vikings",
+      "section": "tvshows",
+      "name_ar": "فايكنغز",
+      "name_en": "Vikings"
+    },
+    {
+      "slug": "dark",
+      "section": "tvshows",
+      "name_ar": "دارك",
+      "name_en": "Dark"
+    },
+    {
+      "slug": "tv-general",
+      "section": "tvshows",
+      "name_ar": "مسلسلات عامة",
+      "name_en": "TV Series General"
+    },
+    {
+      "slug": "marvel",
+      "section": "movies",
+      "name_ar": "مارفل",
+      "name_en": "Marvel"
+    },
+    {
+      "slug": "dc",
+      "section": "movies",
+      "name_ar": "دي سي",
+      "name_en": "DC"
+    },
+    {
+      "slug": "harry-potter",
+      "section": "movies",
+      "name_ar": "هاري بوتر",
+      "name_en": "Harry Potter"
+    },
+    {
+      "slug": "lord-of-the-rings",
+      "section": "movies",
+      "name_ar": "سيد الخواتم",
+      "name_en": "Lord of the Rings"
+    },
+    {
+      "slug": "star-wars",
+      "section": "movies",
+      "name_ar": "حرب النجوم",
+      "name_en": "Star Wars"
+    },
+    {
+      "slug": "disney-pixar",
+      "section": "movies",
+      "name_ar": "ديزني وبيكسار",
+      "name_en": "Disney & Pixar"
+    },
+    {
+      "slug": "oscars",
+      "section": "movies",
+      "name_ar": "جوائز الأوسكار",
+      "name_en": "Oscars"
+    },
+    {
+      "slug": "hollywood-stars",
+      "section": "movies",
+      "name_ar": "نجوم هوليوود",
+      "name_en": "Hollywood Stars"
+    },
+    {
+      "slug": "arabic-cinema",
+      "section": "movies",
+      "name_ar": "السينما العربية",
+      "name_en": "Arabic Cinema"
+    },
+    {
+      "slug": "movies-general",
+      "section": "movies",
+      "name_ar": "أفلام عامة",
+      "name_en": "Movies General"
+    },
+    {
+      "slug": "attack-on-titan",
+      "section": "anime",
+      "name_ar": "هجوم العمالقة",
+      "name_en": "Attack on Titan"
+    },
+    {
+      "slug": "death-note",
+      "section": "anime",
+      "name_ar": "مذكرة الموت",
+      "name_en": "Death Note"
+    },
+    {
+      "slug": "hunter-x-hunter",
+      "section": "anime",
+      "name_ar": "القناص",
+      "name_en": "Hunter x Hunter"
+    },
+    {
+      "slug": "naruto",
+      "section": "anime",
+      "name_ar": "ناروتو",
+      "name_en": "Naruto"
+    },
+    {
+      "slug": "one-piece",
+      "section": "anime",
+      "name_ar": "ون بيس",
+      "name_en": "One Piece"
+    },
+    {
+      "slug": "dragon-ball",
+      "section": "anime",
+      "name_ar": "دراغون بول",
+      "name_en": "Dragon Ball"
+    },
+    {
+      "slug": "detective-conan",
+      "section": "anime",
+      "name_ar": "المحقق كونان",
+      "name_en": "Detective Conan"
+    },
+    {
+      "slug": "demon-slayer",
+      "section": "anime",
+      "name_ar": "قاتل الشياطين",
+      "name_en": "Demon Slayer"
+    },
+    {
+      "slug": "classic-cartoons",
+      "section": "anime",
+      "name_ar": "كرتون زمان",
+      "name_en": "Classic Cartoons"
+    },
+    {
+      "slug": "jujutsu-kaisen",
+      "section": "anime",
+      "name_ar": "جوجوتسو كايسن",
+      "name_en": "Jujutsu Kaisen"
+    },
+    {
+      "slug": "seven-deadly-sins",
+      "section": "anime",
+      "name_ar": "الخطايا السبع المميتة",
+      "name_en": "The Seven Deadly Sins"
+    },
+    {
+      "slug": "modern-anime",
+      "section": "anime",
+      "name_ar": "أنميات العقد الأخير",
+      "name_en": "Anime of the Last Decade"
+    },
+    {
+      "slug": "anime-general",
+      "section": "anime",
+      "name_ar": "أنمي عام",
+      "name_en": "Anime General"
+    },
+    {
+      "slug": "classic-games",
+      "section": "games",
+      "name_ar": "ألعاب كلاسيكية",
+      "name_en": "Classic Video Games"
+    },
+    {
+      "slug": "minecraft",
+      "section": "games",
+      "name_ar": "ماينكرافت",
+      "name_en": "Minecraft"
+    },
+    {
+      "slug": "gta",
+      "section": "games",
+      "name_ar": "جاتا",
+      "name_en": "Grand Theft Auto"
+    },
+    {
+      "slug": "nintendo",
+      "section": "games",
+      "name_ar": "نينتندو",
+      "name_en": "Nintendo"
+    },
+    {
+      "slug": "pokemon",
+      "section": "games",
+      "name_ar": "بوكيمون",
+      "name_en": "Pokémon"
+    },
+    {
+      "slug": "consoles",
+      "section": "games",
+      "name_ar": "منصات الألعاب",
+      "name_en": "Gaming Consoles"
+    },
+    {
+      "slug": "islamic-knowledge",
+      "section": "arab",
+      "name_ar": "ثقافة إسلامية",
+      "name_en": "Islamic Knowledge"
+    },
+    {
+      "slug": "arabic-language",
+      "section": "arab",
+      "name_ar": "اللغة العربية",
+      "name_en": "Arabic Language"
+    },
+    {
+      "slug": "arabic-poetry",
+      "section": "arab",
+      "name_ar": "الشعر العربي",
+      "name_en": "Arabic Poetry"
+    },
+    {
+      "slug": "proverbs",
+      "section": "arab",
+      "name_ar": "أمثال عربية",
+      "name_en": "Arabic Proverbs"
+    },
+    {
+      "slug": "arab-music",
+      "section": "arab",
+      "name_ar": "الطرب والغناء العربي",
+      "name_en": "Arab Music"
+    },
+    {
+      "slug": "arab-cuisine",
+      "section": "arab",
+      "name_ar": "المطبخ العربي",
+      "name_en": "Arab Cuisine"
+    },
+    {
+      "slug": "muslim-scholars",
+      "section": "arab",
+      "name_ar": "علماء العرب والمسلمين",
+      "name_en": "Arab & Muslim Scholars"
+    },
+    {
+      "slug": "palestine",
+      "section": "arab",
+      "name_ar": "فلسطين",
+      "name_en": "Palestine"
+    },
+    {
+      "slug": "jordan",
+      "section": "arab",
+      "name_ar": "الأردن",
+      "name_en": "Jordan"
+    },
+    {
+      "slug": "holy-quran",
+      "section": "arab",
+      "name_ar": "القرآن الكريم",
+      "name_en": "The Holy Quran"
+    },
+    {
+      "slug": "prophets-stories",
+      "section": "arab",
+      "name_ar": "قصص الأنبياء",
+      "name_en": "Stories of the Prophets"
+    },
+    {
+      "slug": "religion",
+      "section": "arab",
+      "name_ar": "دين",
+      "name_en": "Religion"
+    },
+    {
+      "slug": "paintings-artists",
+      "section": "general",
+      "name_ar": "الرسم والفنانين",
+      "name_en": "Paintings & Artists"
+    },
+    {
+      "slug": "literature",
+      "section": "general",
+      "name_ar": "أدب وروايات عالمية",
+      "name_en": "World Literature"
+    },
+    {
+      "slug": "world-music",
+      "section": "general",
+      "name_ar": "موسيقى عالمية",
+      "name_en": "World Music"
+    },
+    {
+      "slug": "mythology",
+      "section": "general",
+      "name_ar": "الأساطير",
+      "name_en": "Mythology"
+    },
+    {
+      "slug": "brands-logos",
+      "section": "general",
+      "name_ar": "علامات تجارية",
+      "name_en": "Brands & Logos"
+    },
+    {
+      "slug": "world-food",
+      "section": "general",
+      "name_ar": "أطباق عالمية",
+      "name_en": "World Dishes"
+    },
+    {
+      "slug": "riddles",
+      "section": "general",
+      "name_ar": "ألغاز",
+      "name_en": "Riddles"
+    },
+    {
+      "slug": "spot-the-lie",
+      "section": "general",
+      "name_ar": "اكتشف الكذبة",
+      "name_en": "Spot the Lie"
+    },
+    {
+      "slug": "correct-the-mistake",
+      "section": "general",
+      "name_ar": "صحح الخطأ",
+      "name_en": "Correct the Mistake"
+    },
+    {
+      "slug": "who-am-i",
+      "section": "general",
+      "name_ar": "من أنا؟",
+      "name_en": "Who Am I?"
+    },
+    {
+      "slug": "general-knowledge",
+      "section": "general",
+      "name_ar": "معلومات عامة",
+      "name_en": "General Knowledge"
+    },
+    {
+      "slug": "wala-anime",
+      "section": "wala",
+      "name_ar": "ولا كلمة: أنمي",
+      "name_en": "Charades: Anime"
+    },
+    {
+      "slug": "wala-arabic",
+      "section": "wala",
+      "name_ar": "ولا كلمة: عام",
+      "name_en": "Charades: General"
+    },
+    {
+      "slug": "wala-series",
+      "section": "wala",
+      "name_ar": "ولا كلمة: مسلسلات",
+      "name_en": "Charades: TV Series"
+    },
+    {
+      "slug": "wala-english",
+      "section": "wala",
+      "name_ar": "ولا كلمة: كلمات إنجليزية",
+      "name_en": "Charades: English Words"
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "slug": "wala-series",
+  "section": "wala",
+  "type": "charades",
+  "name_ar": "ولا كلمة: مسلسلات",
+  "name_en": "Charades: TV Series",
+  "description_ar": "شخص واحد من الفريق يمسح الباركود ويشوف الكلمة، ويمثّلها لفريقه بالحركات والإشارات بدون كلام. سهل 30 ثانية، متوسط 45 ثانية، صعب 60 ثانية.",
+  "description_en": "One teammate scans the QR code to see the word and acts it out with gestures only, no talking. Easy 30s, medium 45s, hard 60s.",
+  "image": "/wala/wala-series/cover.jpg",
+  "questions": [
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 1: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "قيم أوف ثرونز",
+      "a_en": "Game of Thrones",
+      "q_image": "/wala/wala-series/q-200-1.jpg",
+      "a_image": "/wala/wala-series/200-1.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 2: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "بريكنق باد",
+      "a_en": "Breaking Bad",
+      "q_image": "/wala/wala-series/q-200-2.jpg",
+      "a_image": "/wala/wala-series/200-2.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 3: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "ديكستر",
+      "a_en": "Dexter",
+      "q_image": "/wala/wala-series/q-200-3.jpg",
+      "a_image": "/wala/wala-series/200-3.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 4: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "فايكنغز",
+      "a_en": "Vikings",
+      "q_image": "/wala/wala-series/q-200-4.jpg",
+      "a_image": "/wala/wala-series/200-4.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 5: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "دارك",
+      "a_en": "Dark",
+      "q_image": "/wala/wala-series/q-200-5.jpg",
+      "a_image": "/wala/wala-series/200-5.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 6: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "بريزون بريك",
+      "a_en": "Prison Break",
+      "q_image": "/wala/wala-series/q-200-6.jpg",
+      "a_image": "/wala/wala-series/200-6.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 7: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "سترينجر ثينغز",
+      "a_en": "Stranger Things",
+      "q_image": "/wala/wala-series/q-200-7.jpg",
+      "a_image": "/wala/wala-series/200-7.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 8: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "بيكي بلايندرز",
+      "a_en": "Peaky Blinders",
+      "q_image": "/wala/wala-series/q-200-8.jpg",
+      "a_image": "/wala/wala-series/200-8.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 9: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "السوبرانوز",
+      "a_en": "The Sopranos",
+      "q_image": "/wala/wala-series/q-200-9.jpg",
+      "a_image": "/wala/wala-series/200-9.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 10: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "سوتس",
+      "a_en": "Suits",
+      "q_image": "/wala/wala-series/q-200-10.jpg",
+      "a_image": "/wala/wala-series/200-10.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 11: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "فريندز",
+      "a_en": "Friends",
+      "q_image": "/wala/wala-series/q-200-11.jpg",
+      "a_image": "/wala/wala-series/200-11.jpg"
+    },
+    {
+      "points": 200,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 12: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "لا كاسا دي بابيل",
+      "a_en": "Money Heist",
+      "q_image": "/wala/wala-series/q-200-12.jpg",
+      "a_image": "/wala/wala-series/200-12.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 13: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "توني سوبرانو",
+      "a_en": "Tony Soprano",
+      "q_image": "/wala/wala-series/q-400-1.jpg",
+      "a_image": "/wala/wala-series/400-1.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 14: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "هارفي سبيكتر",
+      "a_en": "Harvey Specter",
+      "q_image": "/wala/wala-series/q-400-2.jpg",
+      "a_image": "/wala/wala-series/400-2.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 15: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "داستن هندرسون",
+      "a_en": "Dustin Henderson",
+      "q_image": "/wala/wala-series/q-400-3.jpg",
+      "a_image": "/wala/wala-series/400-3.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 16: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "إليفن",
+      "a_en": "Eleven",
+      "q_image": "/wala/wala-series/q-400-4.jpg",
+      "a_image": "/wala/wala-series/400-4.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 17: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "توماس شيلبي",
+      "a_en": "Thomas Shelby",
+      "q_image": "/wala/wala-series/q-400-5.jpg",
+      "a_image": "/wala/wala-series/400-5.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 18: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "تي باق",
+      "a_en": "T-Bag",
+      "q_image": "/wala/wala-series/q-400-6.jpg",
+      "a_image": "/wala/wala-series/400-6.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 19: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "ديبرا مورغان",
+      "a_en": "Debra Morgan",
+      "q_image": "/wala/wala-series/q-400-7.jpg",
+      "a_image": "/wala/wala-series/400-7.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 20: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "سانسا ستارك",
+      "a_en": "Sansa Stark",
+      "q_image": "/wala/wala-series/q-400-8.jpg",
+      "a_image": "/wala/wala-series/400-8.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 21: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "غوستافو فرينغ",
+      "a_en": "Gustavo Fring",
+      "q_image": "/wala/wala-series/q-400-9.jpg",
+      "a_image": "/wala/wala-series/400-9.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 22: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "مايك إرمنتراوت",
+      "a_en": "Mike Ehrmantraut",
+      "q_image": "/wala/wala-series/q-400-10.jpg",
+      "a_image": "/wala/wala-series/400-10.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 23: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "مايكل سكوفيلد",
+      "a_en": "Michael Scofield",
+      "q_image": "/wala/wala-series/q-400-11.jpg",
+      "a_image": "/wala/wala-series/400-11.jpg"
+    },
+    {
+      "points": 400,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 24: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "جون سنو",
+      "a_en": "Jon Snow",
+      "q_image": "/wala/wala-series/q-400-12.jpg",
+      "a_image": "/wala/wala-series/400-12.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 25: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "السير آرثر داين",
+      "a_en": "Ser Arthur Dayne",
+      "q_image": "/wala/wala-series/q-600-1.jpg",
+      "a_image": "/wala/wala-series/600-1.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 26: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "البروفيسور",
+      "a_en": "The Professor",
+      "q_image": "/wala/wala-series/q-600-2.jpg",
+      "a_image": "/wala/wala-series/600-2.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 27: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "أوبرين مارتيل",
+      "a_en": "Oberyn Martell",
+      "q_image": "/wala/wala-series/q-600-3.jpg",
+      "a_image": "/wala/wala-series/600-3.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 28: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "إيفار",
+      "a_en": "Ivar the Boneless",
+      "q_image": "/wala/wala-series/q-600-4.jpg",
+      "a_image": "/wala/wala-series/600-4.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 29: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "باريستان سيلمي",
+      "a_en": "Barristan Selmy",
+      "q_image": "/wala/wala-series/q-600-5.jpg",
+      "a_image": "/wala/wala-series/600-5.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 30: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "براد بيليك",
+      "a_en": "Brad Bellick",
+      "q_image": "/wala/wala-series/q-600-6.jpg",
+      "a_image": "/wala/wala-series/600-6.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 31: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "بيورن أيرونسايد",
+      "a_en": "Bjorn Ironside",
+      "q_image": "/wala/wala-series/q-600-7.jpg",
+      "a_image": "/wala/wala-series/600-7.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 32: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "شيرلوك هولمز",
+      "a_en": "Sherlock Holmes",
+      "q_image": "/wala/wala-series/q-600-8.jpg",
+      "a_image": "/wala/wala-series/600-8.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 33: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "فلوكي",
+      "a_en": "Floki",
+      "q_image": "/wala/wala-series/q-600-9.jpg",
+      "a_image": "/wala/wala-series/600-9.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 34: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "كريستوفر مولتيسانتي",
+      "a_en": "Christopher Moltisanti",
+      "q_image": "/wala/wala-series/q-600-10.jpg",
+      "a_image": "/wala/wala-series/600-10.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 35: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "ناتشو فارغا",
+      "a_en": "Nacho Varga",
+      "q_image": "/wala/wala-series/q-600-11.jpg",
+      "a_image": "/wala/wala-series/600-11.jpg"
+    },
+    {
+      "points": 600,
+      "q_ar": "ولا كلمة: شخص واحد فقط من الفريق يمسح الباركود ويمثّل الكلمة لفريقه بدون أي كلام",
+      "q_en": "Charades card 36: only one teammate scans the QR code and acts out the word without speaking",
+      "a_ar": "سول غودمان",
+      "a_en": "Saul Goodman",
+      "q_image": "/wala/wala-series/q-600-12.jpg",
+      "a_image": "/wala/wala-series/600-12.jpg"
+    }
+  ]
+}
