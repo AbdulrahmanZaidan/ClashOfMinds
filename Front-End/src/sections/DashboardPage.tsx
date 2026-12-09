@@ -16,6 +16,21 @@ interface DashboardPageProps {
 
 const COLORS = ['#8B5A2B', '#5D3A1A', '#D4A574', '#A67B5B', '#C49A6C', '#9C7650'];
 
+// The server returns at most 5000 questions per page; the bank is bigger than that,
+// so read every page (otherwise the last categories by id never show up here).
+async function fetchAllQuestions() {
+  const limit = 5000;
+  const all: any[] = [];
+  for (let page = 1; ; page++) {
+    const res = await questionsAPI.getAll({ page, limit, includeInactive: true } as any);
+    const batch = res.data?.questions || [];
+    all.push(...batch);
+    const totalPages = Number(res.data?.pagination?.totalPages) || 1;
+    if (batch.length < limit || page >= totalPages) break;
+  }
+  return { data: { questions: all } };
+}
+
 export function DashboardPage({ onBack }: DashboardPageProps) {
   const { language, dir } = useLanguage();
   const { user } = useAuth();
@@ -101,7 +116,7 @@ export function DashboardPage({ onBack }: DashboardPageProps) {
       });
 
           // Load questions from database
-    questionsAPI.getAll({ limit: 5000, includeInactive: true } as any)
+    fetchAllQuestions()
       .then((res) => {
         const apiQuestions = res.data?.questions || [];
 
@@ -448,7 +463,7 @@ export function DashboardPage({ onBack }: DashboardPageProps) {
         } as any);
       }
 
-      const res = await questionsAPI.getAll({ limit: 5000, includeInactive: true } as any);
+      const res = await fetchAllQuestions();
       const apiQuestions = res.data?.questions || [];
 
       setQuestions(apiQuestions.map((q: any) => ({
@@ -485,7 +500,7 @@ export function DashboardPage({ onBack }: DashboardPageProps) {
       try {
         await questionsAPI.delete(Number(id));
 
-        const res = await questionsAPI.getAll({ limit: 5000, includeInactive: true } as any);
+        const res = await fetchAllQuestions();
         const apiQuestions = res.data?.questions || [];
 
         setQuestions(apiQuestions.map((q: any) => ({
