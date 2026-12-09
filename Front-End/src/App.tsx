@@ -121,12 +121,28 @@ function SetupRoute() {
   );
 }
 
+// A browser refresh (F5) on /game keeps the original "new game" router state, which would
+// restart the game from zero. On the first render after a reload we continue the auto-save instead.
+let reloadPending = window.location.pathname === '/game' &&
+  (performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'reload';
+
+function takeSaveAfterReload(): any {
+  if (!reloadPending) return null;
+  reloadPending = false;
+  try {
+    const s = JSON.parse(localStorage.getItem('savedGame') || 'null');
+    if (s?.gameState && s.config && Array.isArray(s.categories) && typeof s.categories[0] === 'object') return s;
+  } catch { /* ignore a broken save */ }
+  return null;
+}
+
 function GameRoute() {
   const navigate  = useNavigate();
   const location  = useLocation();
-  const config    = location.state?.config    as GameConfig  | undefined;
-  const categories = location.state?.categories as Category[] | undefined;
-  const savedGameState = location.state?.savedGameState;
+  const [reloadSave] = useState(takeSaveAfterReload);
+  const config    = (reloadSave?.config ?? location.state?.config) as GameConfig  | undefined;
+  const categories = (reloadSave?.categories ?? location.state?.categories) as Category[] | undefined;
+  const savedGameState = reloadSave ?? location.state?.savedGameState;
 
   if (!config || !categories?.length) return <Navigate to="/setup" replace />;
 
