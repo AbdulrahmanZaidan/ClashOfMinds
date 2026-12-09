@@ -1,5 +1,6 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
+const { sslOptions } = require('../src/config/dbSsl');
 
 // Same order as src/config/database.js and seed.js, so all three use one database.
 const dbUrl = process.env.MYSQL_URL || process.env.MYSQL_PUBLIC_URL;
@@ -16,7 +17,10 @@ function databaseNameFromUrl(url) {
 
 function buildConnectionConfig() {
   if (dbUrl) {
-    return dbUrl;
+    // Connect to the server only: the database may not exist yet (it is created below).
+    const serverUrl = new URL(dbUrl);
+    serverUrl.pathname = '/';
+    return { uri: serverUrl.toString(), ...sslOptions(dbUrl) };
   }
 
   return {
@@ -25,6 +29,7 @@ function buildConnectionConfig() {
     user: process.env.DB_USER || process.env.MYSQLUSER || 'root',
     password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || '',
     multipleStatements: true,
+    ...sslOptions(process.env.DB_HOST || process.env.MYSQLHOST),
   };
 }
 

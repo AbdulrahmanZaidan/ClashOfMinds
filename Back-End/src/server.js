@@ -97,4 +97,9 @@ const startServer = async () => {
   }
 };
 
-startServer();
+// On Vercel the app runs as a function: export it and do not listen on a port.
+// Elsewhere (local, Docker) start the server as before.
+module.exports = app;
+if (!process.env.VERCEL) {
+  startServer();
+}

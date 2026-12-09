@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
 require('dotenv').config();
+const { sslOptions } = require('../src/config/dbSsl');
 
 const DATA_DIR = path.join(__dirname, 'seed-data');
 const DIFFICULTY = { 200: 'easy', 400: 'medium', 600: 'hard' };
@@ -19,7 +20,7 @@ const sync = process.argv.includes('--sync');
 
 function connectionConfig() {
   const url = process.env.MYSQL_URL || process.env.MYSQL_PUBLIC_URL;
-  if (url) return { uri: url, charset: 'utf8mb4' };
+  if (url) return { uri: url, charset: 'utf8mb4', ...sslOptions(url) };
   return {
     host: process.env.DB_HOST || process.env.MYSQLHOST || 'localhost',
     port: Number(process.env.DB_PORT || process.env.MYSQLPORT || 3306),
@@ -27,6 +28,7 @@ function connectionConfig() {
     password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || '',
     database: process.env.DB_NAME || process.env.MYSQLDATABASE || 'clash_of_minds',
     charset: 'utf8mb4',
+    ...sslOptions(process.env.DB_HOST || process.env.MYSQLHOST),
   };
 }
 

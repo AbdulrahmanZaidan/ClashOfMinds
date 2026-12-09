@@ -1,5 +1,6 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
+const { sslOptions } = require('./dbSsl');
 
 const poolOptions = {
   waitForConnections: true,
@@ -13,14 +14,15 @@ const poolOptions = {
 // Same variables as database/init.js: Railway-style MYSQL_URL / MYSQLHOST… or DB_*.
 const dbUrl = process.env.MYSQL_URL || process.env.MYSQL_PUBLIC_URL;
 const dbConfig = dbUrl
-  ? { uri: dbUrl, ...poolOptions }
+  ? { uri: dbUrl, ...poolOptions, ...sslOptions(dbUrl) }
   : {
       host: process.env.DB_HOST || process.env.MYSQLHOST || 'localhost',
       port: Number(process.env.DB_PORT || process.env.MYSQLPORT || 3306),
       user: process.env.DB_USER || process.env.MYSQLUSER || 'root',
       password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || '',
       database: process.env.DB_NAME || process.env.MYSQLDATABASE || 'clash_of_minds',
-      ...poolOptions
+      ...poolOptions,
+      ...sslOptions(process.env.DB_HOST || process.env.MYSQLHOST)
     };
 
 // Create connection pool
