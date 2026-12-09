@@ -1,13 +1,22 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
-function buildConnectionConfig() {
-  if (process.env.MYSQL_PUBLIC_URL) {
-    return process.env.MYSQL_PUBLIC_URL;
-  }
+// Same order as src/config/database.js and seed.js, so all three use one database.
+const dbUrl = process.env.MYSQL_URL || process.env.MYSQL_PUBLIC_URL;
 
-  if (process.env.MYSQL_URL) {
-    return process.env.MYSQL_URL;
+// With a URL (Railway), the database is the one named in the URL's path (e.g. "railway").
+function databaseNameFromUrl(url) {
+  try {
+    const name = decodeURIComponent(new URL(url).pathname.replace(/^\//, ''));
+    return name || null;
+  } catch {
+    return null;
+  }
+}
+
+function buildConnectionConfig() {
+  if (dbUrl) {
+    return dbUrl;
   }
 
   return {
@@ -24,7 +33,9 @@ const initDatabase = async () => {
 
   try {
     const connectionConfig = buildConnectionConfig();
-    const dbName = process.env.DB_NAME || process.env.MYSQLDATABASE || 'clash_of_minds';
+    const dbName =
+      (dbUrl && databaseNameFromUrl(dbUrl)) ||
+      process.env.DB_NAME || process.env.MYSQLDATABASE || 'clash_of_minds';
 
     console.log('DB INIT DEBUG:', {
       usingPublicUrl: !!process.env.MYSQL_PUBLIC_URL,
@@ -230,21 +241,24 @@ const initDatabase = async () => {
       )
     `);
 
-    const bcrypt = require('bcryptjs');
-    const adminPassword = await bcrypt.hash(
-      process.env.ADMIN_PASSWORD || 'TheGreatestAdminOfAllTime2164661726%%%$%^',
-      10
-    );
+    // The admin account is created only from ADMIN_PASSWORD (never a password written in the code,
+    // since the repository is public). INSERT IGNORE: an existing admin is left as it is.
+    if (process.env.ADMIN_PASSWORD) {
+      const bcrypt = require('bcryptjs');
+      const adminPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
 
-    await connection.query(
-      `INSERT IGNORE INTO users (username, email, password, role)
-       VALUES (?, ?, ?, 'admin')`,
-      [
-        process.env.ADMIN_USERNAME || 'admin',
-        process.env.ADMIN_EMAIL || 'zeidan0997@gmail.com',
-        adminPassword,
-      ]
-    );
+      await connection.query(
+        `INSERT IGNORE INTO users (username, email, password, role)
+         VALUES (?, ?, ?, 'admin')`,
+        [
+          process.env.ADMIN_USERNAME || 'admin',
+          process.env.ADMIN_EMAIL || 'zeidan0997@gmail.com',
+          adminPassword,
+        ]
+      );
+    } else {
+      console.warn('⚠️  ADMIN_PASSWORD is not set: no admin account was created.');
+    }
 
     await connection.query(`
       INSERT IGNORE INTO powerups (id, name_ar, name_en, description_ar, description_en, icon_url, is_active) VALUES
